@@ -9,7 +9,7 @@
     {
       "name": "b4",
       "source": "./",
-      "description": "Procedures for b4 through its MCP server: troubleshooting, traffic routing, connecting an AI app, bug reports, finding an app's hosts, unblocking a site.",
+      "description": "Procedures for b4 through its MCP server: troubleshooting, traffic routing, connecting an AI app, bug reports, finding an app's hosts, unblocking a site. Answers from b4's documentation.",
       "category": "networking",
       "homepage": "https://github.com/DanielLavrushin/b4-agent-skills"
     }

@@ -15,9 +15,10 @@ A skill is a set of instructions in the open [Agent Skills](https://agentskills.
 | [b4-unblock-site](skills/b4-unblock-site/SKILL.md) | Tries to get a blocked site working: confirms the block with b4's own test, runs Discovery with your go-ahead, applies a result you approve, tests it again and says where the new set landed and how to undo it. Stops when the router already loads the site. |
 | [b4-proxy-routing](skills/b4-proxy-routing/SKILL.md) | Sets up or fixes sets that send sites or devices through a VPN interface or a SOCKS5 upstream, and works out which set takes a connection: traffic that goes direct, proxied connections without a site name, "everything except these sites", DNS that breaks after a routing set is turned on. |
 | [b4-find-app-hosts](skills/b4-find-app-hosts/SKILL.md) | Finds which hosts and protocols an app on one device uses (a TV's YouTube app, Discord voice, a game), whether b4 sees that traffic and which set takes it, and what to add to a set. Reports only the device you name. |
+| [b4-guide](skills/b4-guide/SKILL.md) | Answers questions about installing, setting up and using b4 from its documentation site, with links to the pages it read: installation on each platform, what a term or setting means, where something is in the web interface. Works without b4's tools. |
 | [b4-report-issue](skills/b4-report-issue/SKILL.md) | Writes a short, checked bug report for b4's GitHub issues from facts read through b4's tools, with the router's host name, addresses and other private data left out. Checks first whether a newer release already fixes the problem. |
 
-All of them tell the assistant to:
+The skills that use b4's tools tell the assistant to:
 
 - read b4's state first, and look up every setting in b4's own setting descriptions instead of guessing from its name;
 - compare the installed b4 version with the [latest release](https://github.com/DanielLavrushin/b4/releases), and use the [changelog](https://github.com/DanielLavrushin/b4/blob/main/changelog.md) only for what a version fixed;
@@ -28,7 +29,7 @@ All of them tell the assistant to:
 
 ## Before you start
 
-The skills need b4's MCP server connected to your AI app. Setting it up takes a few minutes: [Connecting an AI assistant](https://docs.b4core.app/docs/settings/mcp/). If the app does not show b4's tools, ask it to connect to b4: the b4-connect skill handles that case.
+b4-guide needs only web access. The other skills need b4's MCP server connected to your AI app. Setting it up takes a few minutes: [Connecting an AI assistant](https://docs.b4core.app/docs/settings/mcp/). If the app does not show b4's tools, ask it to connect to b4: the b4-connect skill handles that case.
 
 By default the assistant can only read. Two switches under **Settings > Integrations > MCP server** in b4's web interface allow more:
 
@@ -103,6 +104,7 @@ Ask in your own words, for example:
 - "route youtube.com through my wg0 interface"
 - "which servers does Discord on my PC use, and does b4 handle them?"
 - "help me write a bug report for b4"
+- "how do I install b4 on a Keenetic router?"
 - "my AI app does not show b4's tools"
 
 The assistant loads the matching skill by itself. To call one directly in Claude Code, type its name with a slash, for example `/b4-troubleshoot` (with the plugin: `/b4:b4-troubleshoot`).

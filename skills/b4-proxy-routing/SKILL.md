@@ -12,6 +12,8 @@ b4 is a DPI-bypass and traffic-routing service on the user's router. A set's `ro
 
 Some apps load MCP tools only on demand, or put the server name in front of the tool name (for example `mcp__b4__b4_status`). Look for any tool whose name ends in `b4_status`, use the app's tool search if it has one, or simply call `b4_status`. Only if none of that works, do not guess at b4's configuration. Tell the user that this chat has no working connection to b4's MCP server: either it is not set up in this app, or it is set up but failed to start (in ChatGPT and Codex, `/mcp` lists the connected servers). Point them to the b4-connect skill if it is installed, and to the setup page: https://docs.b4core.app/docs/settings/mcp/ (Russian: https://docs.b4core.app/ru/docs/settings/mcp/).
 
+Pages of b4's documentation linked below have a Russian twin at the same path under `/ru/`. If you cannot open a page, give the user its link instead of answering from memory.
+
 ## 1. Read before you explain
 
 1. `b4_status`: version, capture engine, whether changes are allowed.
@@ -40,13 +42,16 @@ Do not assume list order decides. The rules for name matches against address mat
 - the `sni_set` or `ip_set` column names the set that handled the flow, and the optional action shows what it did;
 - the list holds only the last 500 events, so an empty result means "nothing in that window".
 
+https://docs.b4core.app/docs/internals/matching/ describes the order of checks and how b4 chooses between sets; use it to explain the result, not in place of the topics.
+
 ## 4. Checks that come before strategy or set changes
 
 - **Capability**: a routing mode that needs a kernel capability does nothing when `b4_diagnostics` reports it unavailable. Report the capability and its `detail` as they stand.
 - **Rules installed**: `firewall.routing` in `b4_diagnostics` compares `sets` (the routing sets the configuration wants) with `installed`; when they differ, `error`, `set_errors` and `missing_tool` say why, and the error log usually has the full line.
-- **Catch-all targets**: if a routing set lists `0.0.0.0/0` or `::/0`, read `routing.source_interfaces` and `routing.router_traffic` before anything else: they decide whether the router's own traffic, its DNS included, is sent the same way. Check this first when DNS or the whole network broke right after a routing set was turned on.
+- **Catch-all targets**: if a routing set lists `0.0.0.0/0` or `::/0`, read `routing.source_interfaces` and `routing.router_traffic` before anything else: they decide whether the router's own traffic, its DNS included, is sent the same way. Check this first when DNS or the whole network broke right after a routing set was turned on. https://docs.b4core.app/docs/internals/routing/ describes the marks, routing tables and rules behind each routing mode, the router's own traffic, the kill switch and a set that covers its own upstream.
 - **The installed version**: compare `b4_status.version` with the latest release. The released versions are at https://github.com/DanielLavrushin/b4/releases (the one marked Latest), and the bottom of b4's side menu reads **Update available** when a newer stable release exists. `changelog.md` on main lists versions that are not released yet, with dates, so never take its top entry for the latest release; read it only for what a version fixed. If you cannot open the releases page, ask the user what the side menu shows. For fixes, read https://raw.githubusercontent.com/DanielLavrushin/b4/main/changelog.md. Look for FIXED entries newer than the installed version that match the symptom. If you cannot read web pages, say which version is installed and suggest updating to the latest release and testing again.
-- **DNS**: a set that targets names also routes the addresses b4 learns for them, from the DNS answers it sees among other sources (see the topic `routing.ip_ttl_seconds`). If those addresses never show up in the set's traffic, ask the user how devices and the router resolve names (the router's resolver, a local DNS or DoH proxy, DNS set in the devices) before changing the set. Read `dns.enabled` and `dns.target_dns` with `b4_get_topic` if the set uses its own DNS.
+- **DNS**: a set that targets names also routes the addresses b4 learns for them, from the DNS answers it sees among other sources (see the topic `routing.ip_ttl_seconds`). If those addresses never show up in the set's traffic, ask the user how devices and the router resolve names (the router's resolver, a local DNS or DoH proxy, DNS set in the devices) before changing the set. Read `dns.enabled` and `dns.target_dns` with `b4_get_topic` if the set uses its own DNS. https://docs.b4core.app/docs/internals/dns/ says which DNS queries b4 intercepts and from which clients.
+- **Other services on the router**: when another VPN client, Xray, XKeen, XrayUI or a policy router also routes traffic, read https://docs.b4core.app/docs/guides/marks/ for the marks and ip rule priorities b4 uses and the services that use the same bits, and with Xray also https://docs.b4core.app/docs/guides/xray/. For a router in front of b4 that should route a set's traffic, see https://docs.b4core.app/docs/guides/dscp/.
 
 ## 5. Changing sets
 
