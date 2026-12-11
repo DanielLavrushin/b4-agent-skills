@@ -85,6 +85,10 @@ For a site that works and later stops, mention the watchdog; turn it on only on 
 - a start, apply, addition or deletion you did not make;
 - a strategy other than the one the verdict or apply note names.
 
-## 11. Reply
+## 11. Explaining the result
+
+When the user asks what a run did or what the applied strategy changes: https://docs.b4core.app/docs/internals/discovery/ describes the phases of a run, the DNS check, alternative addresses, ECH and page hosts; https://docs.b4core.app/docs/sets/tcp/ with its sub-pages and https://docs.b4core.app/docs/sets/udp/ describe the set editor fields a strategy can set. Russian pages: the same path under `/ru/`. Quote the page; do not describe a strategy from memory.
+
+## 12. Reply
 
 Briefly report the two-way test result, what Discovery found and whether it was confirmed, what was written where, the three verification results, how to undo, and the next step if it still fails.
