@@ -1,6 +1,6 @@
 {
   "name": "b4",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Procedures for b4 through its MCP server: troubleshooting, traffic routing, connecting an AI app, bug reports, finding an app's hosts, unblocking a site. Answers from b4's documentation.",
   "author": {
     "name": "Daniel Lavrushin",
