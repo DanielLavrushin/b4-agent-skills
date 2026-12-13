@@ -10,7 +10,7 @@ b4's documentation is at https://docs.b4core.app. Every page has a Russian twin 
 
 ## 1. Find the page
 
-Start from the section that fits the question. Each section start page lists its pages with a one-line description.
+Read https://docs.b4core.app/llms.txt first (Russian: https://docs.b4core.app/ru/llms.txt). It lists every page with a one-line description, grouped by section, and follows the site as pages are added or removed. Pick the pages that answer the question from it. If it does not load, start from the section that fits in the table below; each section start page lists its pages with a one-line description.
 
 | Question | Start at |
 | --- | --- |
@@ -25,13 +25,13 @@ Start from the section that fits the question. Each section start page lists its
 | The configuration file, command-line flags, the REST API and MCP tools | `/docs/reference/` |
 | How b4 works inside (matching, capture, DNS, routing, marks); for debugging and integrators, not for setup steps | `/docs/internals/` |
 
-When no section fits, read https://docs.b4core.app/sitemap.xml: it lists every page, the `/ru/` entries are the Russian ones. Pick pages by their path.
+When no section fits, read https://docs.b4core.app/sitemap.xml: it lists every page by its path, the `/ru/` entries are the Russian ones.
 
 ## 2. Read before answering
 
 Fetch the page and answer from what it says. Copy commands, menu paths, field names and values exactly as the page shows them, and give the page's URL, with the `#anchor` of the heading when the answer is in one section. Read a second page when the first one links to where the detail is.
 
-If the site does not load, read the same page as Markdown from GitHub: `https://raw.githubusercontent.com/DanielLavrushin/b4/main/docs/docs/<path>.md`, where `<path>` is the part of the URL after `/docs/`, and `<path>/index.md` for a URL that ends at a section, such as `/docs/install/`. Russian: `https://raw.githubusercontent.com/DanielLavrushin/b4/main/docs/i18n/ru/docusaurus-plugin-content-docs/current/<path>.md`. Two exceptions: `/docs/mtproto/` is `telegram/index.md`, and the section start pages `/docs/guides/`, `/docs/web-interface/`, `/docs/reference/` and `/docs/internals/` have no file; use the sitemap instead.
+If the site does not load, read the same page as Markdown from GitHub: `https://raw.githubusercontent.com/DanielLavrushin/b4/main/docs/docs/<path>.md`, where `<path>` is the part of the URL after `/docs/`, and `<path>/index.md` for a URL that ends at a section, such as `/docs/install/`. Russian: `https://raw.githubusercontent.com/DanielLavrushin/b4/main/docs/i18n/ru/docusaurus-plugin-content-docs/current/<path>.md`. Two exceptions: `/docs/mtproto/` is `telegram/index.md`, and the section start pages `/docs/guides/`, `/docs/web-interface/`, `/docs/reference/` and `/docs/internals/` have no file. Every page's path is listed in https://raw.githubusercontent.com/DanielLavrushin/b4/main/docs/sidebars.ts, where a page id such as `install/keenetic` is its path.
 
 If neither loads, tell the user you could not read the documentation, give the page's URL, and stop. Do not answer b4 specifics from memory. b4 is not zapret, byedpi, GoodbyeDPI or youtubeUnblock: their flags, files and commands do not apply to b4. b4 can import a zapret or byedpi command line into a set, see `/docs/sets/import/`.
 
